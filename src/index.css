@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Noto Sans KR", sans-serif;
+  --font-body: "Noto Sans KR", sans-serif;
+  --font-label: "Noto Sans KR", sans-serif;
+}
+
+/* Quill Editor Custom Styles */
+.quill-container .ql-toolbar.ql-snow {
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  padding: 8px 0;
+}
+
+.quill-container .ql-container.ql-snow {
+  border: none;
+  font-family: inherit;
+}
+
+.quill-container .ql-editor {
+  padding: 12px 0;
+  min-height: 150px;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.quill-container .ql-editor.ql-blank::before {
+  left: 0;
+  font-style: normal;
+  color: #e2e8f0;
+}
+
+/* Prose overrides for better display */
+.prose img {
+  border-radius: 1rem;
+  margin: 1rem 0;
+}

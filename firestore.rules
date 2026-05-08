@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: lectures
+    // Document ID: auto-generated
+    // Fields:
+    //   - title: string (required, 1-100 chars)
+    //   - instructor: string (required, 1-50 chars)
+    //   - description: string (optional, 0-500 chars)
+    //   - date: string (required, YYYY-MM-DD format)
+    //   - startTime: string (required, HH:mm format)
+    //   - endTime: string (required, HH:mm format)
+    //   - location: string (optional, 0-100 chars)
+    //   - authorUid: string (required, matches auth.uid)
+    //   - createdAt: timestamp (required)
+    //
+    // ===============================================================
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidLecture(data) {
+      return data.keys().hasAll(['title', 'instructor', 'date', 'startTime', 'endTime', 'authorUid', 'createdAt']) &&
+             data.title is string && data.title.size() >= 1 && data.title.size() <= 100 &&
+             data.instructor is string && data.instructor.size() >= 1 && data.instructor.size() <= 50 &&
+             (!('description' in data) || (data.description is string && data.description.size() <= 500)) &&
+             data.date is string && data.date.matches("^\\d{4}-\\d{2}-\\d{2}$") &&
+             data.startTime is string && data.startTime.matches("^\\d{2}:\\d{2}$") &&
+             data.endTime is string && data.endTime.matches("^\\d{2}:\\d{2}$") &&
+             (!('location' in data) || (data.location is string && data.location.size() <= 100)) &&
+             data.authorUid is string && data.authorUid == request.auth.uid &&
+             data.createdAt is timestamp;
+    }
+
+    match /lectures/{lectureId} {
+      // Public read access
+      allow read: if true;
+      
+      // Public write access (Admin access is controlled client-side via password)
+      // NOTE: For production, use Firebase Auth and proper security rules.
+      allow create: if true;
+      allow update: if true;
+      allow delete: if true;
+    }
+  }
+}

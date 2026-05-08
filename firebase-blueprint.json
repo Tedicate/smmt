@@ -1,0 +1,58 @@
+{
+  "entities": {
+    "Lecture": {
+      "title": "Lecture",
+      "description": "A scheduled lecture session.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the lecture."
+        },
+        "instructor": {
+          "type": "string",
+          "description": "The name of the instructor."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief overview of the lecture."
+        },
+        "date": {
+          "type": "string",
+          "format": "date",
+          "description": "The date of the lecture (YYYY-MM-DD)."
+        },
+        "startTime": {
+          "type": "string",
+          "format": "time",
+          "description": "The start time of the lecture (HH:mm)."
+        },
+        "endTime": {
+          "type": "string",
+          "format": "time",
+          "description": "The end time of the lecture (HH:mm)."
+        },
+        "location": {
+          "type": "string",
+          "description": "The location where the lecture takes place."
+        },
+        "authorUid": {
+          "type": "string",
+          "description": "The UID of the user who created the lecture."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the lecture was created."
+        }
+      },
+      "required": ["title", "instructor", "date", "startTime", "endTime", "authorUid"]
+    }
+  },
+  "firestore": {
+    "/lectures/{lectureId}": {
+      "schema": "Lecture",
+      "description": "Collection of all lecture schedules."
+    }
+  }
+}
